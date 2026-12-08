@@ -1,3 +1,4 @@
+import { TiSocialTwitter, TiWeatherCloudy, TiWeatherPartlySunny, TiWeatherShower, TiWeatherStormy, TiWeatherSunny, TiWeatherWindyCloudy } from 'react-icons/ti';
 import './Raspored.css';
 
 // Izvučeni tekst termina u varijablu
@@ -45,64 +46,99 @@ export default function Raspored() {
         <h1>PLAN nastave FD3</h1>
 
         {/* Svibanj 2026. */}
-        <MonthSection 
-          monthTitle="Svibanj 2026." 
-          emptyStart={4} 
-          totalDays={31} 
+        <MonthSection
+          monthKey="Svibanj 2026."
+          monthTitle={
+            <>
+              Svibanj 2026.
+              <TiSocialTwitter style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+            </>}
+          emptyStart={4}
+          totalDays={31}
           isToday={isToday}
           classTime={CLASS_TIME}
         />
 
         {/* Lipanj 2026. */}
-        <MonthSection 
-          monthTitle="Lipanj 2026." 
-          emptyStart={0} 
-          totalDays={30} 
+        <MonthSection
+        monthKey="Lipanj 2026."
+          monthTitle={
+            <>
+              Lipanj 2026.
+              <TiWeatherSunny style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+            </>}
+          emptyStart={0}
+          totalDays={30}
           isToday={isToday}
           classTime={CLASS_TIME}
         />
 
         {/* Srpanj 2026. */}
-        <MonthSection 
-          monthTitle="Srpanj 2026." 
-          emptyStart={2} 
-          totalDays={31} 
+        <MonthSection
+        monthKey="Srpanj 2026."
+          monthTitle={
+            <>
+              Srpanj 2026.
+              <TiWeatherPartlySunny style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+            </>}
+          emptyStart={2}
+          totalDays={31}
           isToday={isToday}
           classTime={CLASS_TIME}
         />
 
         {/* Kolovoz 2026. */}
-        <MonthSection 
-          monthTitle="Kolovoz 2026." 
-          emptyStart={5} 
-          totalDays={31} 
+        <MonthSection
+        monthKey="Kolovoz 2026."
+          monthTitle={
+            <>
+              Kolovoz 2026.
+              <TiWeatherCloudy style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+            </>}
+          emptyStart={5}
+          totalDays={31}
           isToday={isToday}
           classTime={CLASS_TIME}
         />
 
         {/* Rujan 2026. */}
-        <MonthSection 
-          monthTitle="Rujan 2026." 
-          emptyStart={1} 
-          totalDays={30} 
+        <MonthSection
+        monthKey="Rujan 2026."
+          monthTitle={
+            <>
+              Rujan 2026.
+              <TiWeatherShower style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+            </>}
+          emptyStart={1}
+          totalDays={30}
           isToday={isToday}
           classTime={CLASS_TIME}
         />
 
         {/* Listopad 2026. */}
-        <MonthSection 
-          monthTitle="Listopad 2026." 
-          emptyStart={3} 
-          totalDays={31} 
+        <MonthSection
+        monthKey="Listopad 2026."
+          monthTitle={
+            <>
+              Listopad 2026.
+              <TiWeatherWindyCloudy style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+            </>}
+          emptyStart={3}
+          totalDays={31}
           isToday={isToday}
           classTime={CLASS_TIME}
         />
 
         {/* Studeni 2026. */}
-        <MonthSection 
-          monthTitle="Studeni 2026." 
-          emptyStart={6} 
-          totalDays={30} 
+        <MonthSection
+        monthKey="Studeni 2026."
+          monthTitle={
+            <>
+              Studeni 2026.
+              <TiWeatherStormy style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+            </>}
+          emptyStart={6}
+          totalDays={30}
           isToday={isToday}
           classTime={CLASS_TIME}
         />
@@ -112,30 +148,29 @@ export default function Raspored() {
 }
 
 // Pomoćna komponenta za generiranje mjeseca i njegovih ćelija radi urednijeg koda
-function MonthSection({ monthTitle, emptyStart, totalDays, isToday, classTime }) {
-  const classDays = rasporedData[monthTitle] || [];
-  
+function MonthSection({ monthTitle, monthKey, emptyStart, totalDays, isToday, classTime }) {
+  const classDays = rasporedData[monthKey] || [];
+
   // Generiranje ćelija dana
   const days = [];
   for (let i = 1; i <= totalDays; i++) {
     const hasClass = classDays.includes(i);
     const dayOfWeek = (emptyStart + i - 1) % 7;
     const isWeekend = dayOfWeek === 5 || dayOfWeek === 6; // Subota (5) ili Nedjelja (6)
-    const activeToday = isToday(i, monthTitle);
-
+    const activeToday = isToday(i, monthKey);
     // Provjera je li točno 26.11.2026.
-    const isDefenseDay = monthTitle === "Studeni 2026." && i === 26;
+    const isDefenseDay = monthKey === "Studeni 2026." && i === 26;
 
     // Određivanje stila i teksta ovisno o tome je li obrana radova ili običan termin
     let dynamicStyle = {};
     if (activeToday) {
       dynamicStyle = { backgroundColor: '#ffeeba', border: '2px solid #ffc107' };
     }
-    
+
     // Ako je obrana radova, dajemo joj drugačiju boju pozadine (npr. nježno crvenu/ružičastu ili ljubičastu)
     if (isDefenseDay) {
-      dynamicStyle = { 
-        backgroundColor: '#ffd1d1', 
+      dynamicStyle = {
+        backgroundColor: '#ffd1d1',
         border: '2px solid #ff4d4d',
         ...dynamicStyle // Ako je slučajno i "danas", zadržavamo ili nadjačavamo po potrebi
       };
@@ -152,7 +187,12 @@ function MonthSection({ monthTitle, emptyStart, totalDays, isToday, classTime })
         <span className="day-number">{i}</span>
         {hasClass && (
           <div className="class-label">
-            {isDefenseDay ? DEFENSE_TIME : "Studeni 2026." && i === 21 ? '09:00 - 11:00' : classTime}
+            {isDefenseDay
+              ? DEFENSE_TIME
+              : (monthKey === "Studeni 2026." && i === 21)
+                ? '09:00 - 11:00'
+                : classTime
+            }
           </div>
         )}
       </div>
@@ -170,12 +210,12 @@ function MonthSection({ monthTitle, emptyStart, totalDays, isToday, classTime })
         <div className="weekday-header">Pet</div>
         <div className="weekday-header">Sub</div>
         <div className="weekday-header">Ned</div>
-        
+
         {/* Prazna polja na početku mjeseca */}
         {Array.from({ length: emptyStart }).map((_, index) => (
           <div key={`empty-${index}`} className="day-cell empty"></div>
         ))}
-        
+
         {days}
       </div>
     </div>
