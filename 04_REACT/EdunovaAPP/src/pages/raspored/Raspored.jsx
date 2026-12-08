@@ -51,7 +51,7 @@ export default function Raspored() {
           monthTitle={
             <>
               Svibanj 2026.
-              <TiSocialTwitter style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+              <TiSocialTwitter style={{ fontSize: '1.4em', color: '#bbf451', marginRight: '8px', verticalAlign: 'top' }} />
             </>}
           emptyStart={4}
           totalDays={31}
@@ -79,7 +79,7 @@ export default function Raspored() {
           monthTitle={
             <>
               Srpanj 2026.
-              <TiWeatherPartlySunny style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+              <TiWeatherPartlySunny style={{ fontSize: '1.4em', color: '#22d3ee', marginRight: '8px', verticalAlign: 'top' }} />
             </>}
           emptyStart={2}
           totalDays={31}
@@ -93,7 +93,7 @@ export default function Raspored() {
           monthTitle={
             <>
               Kolovoz 2026.
-              <TiWeatherCloudy style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+              <TiWeatherCloudy style={{ fontSize: '1.4em', color: '#60a5fa', marginRight: '8px', verticalAlign: 'top' }} />
             </>}
           emptyStart={5}
           totalDays={31}
@@ -107,7 +107,7 @@ export default function Raspored() {
           monthTitle={
             <>
               Rujan 2026.
-              <TiWeatherShower style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+              <TiWeatherShower style={{ fontSize: '1.4em', color: '#2b7fff', marginRight: '8px', verticalAlign: 'top' }} />
             </>}
           emptyStart={1}
           totalDays={30}
@@ -121,7 +121,7 @@ export default function Raspored() {
           monthTitle={
             <>
               Listopad 2026.
-              <TiWeatherWindyCloudy style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+              <TiWeatherWindyCloudy style={{ fontSize: '1.4em', color: '#d08700', marginRight: '8px', verticalAlign: 'top' }} />
             </>}
           emptyStart={3}
           totalDays={31}
@@ -135,7 +135,7 @@ export default function Raspored() {
           monthTitle={
             <>
               Studeni 2026.
-              <TiWeatherStormy style={{ fontSize: '1.4em', color: '#f59e0b', marginRight: '8px', verticalAlign: 'top' }} />
+              <TiWeatherStormy style={{ fontSize: '1.4em', color: '#a3b3ff', marginRight: '8px', verticalAlign: 'top' }} />
             </>}
           emptyStart={6}
           totalDays={30}
