@@ -8,6 +8,7 @@ import { FaMemory } from 'react-icons/fa';
 import { GrServer, GrStatusUnknown, GrVirtualStorage } from 'react-icons/gr';
 import useAuth from '../hooks/useAuth';
 import { Button } from 'react-bootstrap';
+import ThemeSwitcher from './ThemeSwitcher';
 
 export default function Izbornik() {
 
@@ -90,7 +91,10 @@ export default function Izbornik() {
 
                     </Nav>
 
-                    <Nav className="ms-auto">
+                    <Nav className="ms-auto align-items-center">
+                        <div className="me-3">
+                            <ThemeSwitcher />
+                        </div>
                         <div className="btn-group">
                             {isLoggedIn ? (
                                 <Button
